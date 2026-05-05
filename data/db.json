@@ -148,6 +148,28 @@
       ],
       "startedAt": "2026-05-05T22:50:21.777Z",
       "finishedAt": "2026-05-05T22:50:28.914Z"
+    },
+    "TfX8l3z6Yp": {
+      "id": "TfX8l3z6Yp",
+      "phone": "whatsapp:+15616799165",
+      "gameId": "game",
+      "currentQuestion": "q2",
+      "answers": [
+        {
+          "questionId": "q1",
+          "answerId": "pizza",
+          "label": "🍕 Pizza",
+          "answeredAt": "2026-05-05T23:08:17.187Z"
+        },
+        {
+          "questionId": "q2",
+          "answerId": "montana",
+          "label": "⛰️ Montaña",
+          "answeredAt": "2026-05-05T23:08:26.960Z"
+        }
+      ],
+      "startedAt": "2026-05-05T23:08:05.602Z",
+      "finishedAt": "2026-05-05T23:08:26.961Z"
     }
   },
   "activeSessions": {}
