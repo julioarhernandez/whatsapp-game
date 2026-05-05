@@ -67,6 +67,43 @@
       font-weight: bold;
       word-break: break-all;
     }
+
+    .q-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .opt-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .opt-row input {
+      margin: 0;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 12px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .btn-add {
+      background: #f0fdf4;
+      color: #16a34a;
+      width: 100%;
+      margin-top: 8px;
+    }
   </style>
 </head>
 
@@ -82,10 +119,12 @@
     <label>ID / Slug del Juego (para el link de inicio)</label>
     <input id="gameId" value="eljuegazo" />
 
-    <label>Preguntas (JSON)</label>
-    <textarea id="questions" rows="14"></textarea>
+    <label>Preguntas</label>
+    <div id="questionsContainer"></div>
+    <button type="button" class="btn-small btn-add" onclick="addQuestionUI()">+ Añadir Pregunta</button>
+    <br><br>
 
-    <button onclick="createGame()">Crear y activar juego</button>
+    <button onclick="createGame()" style="width: 100%; font-size: 18px;">Crear y activar juego 🚀</button>
   </div>
 
   <div class="card">
@@ -120,38 +159,98 @@
   </div>
 
   <script>
-    const sampleQuestions = [
-      {
-        id: "q1",
-        text: "¿Pizza o Sushi?",
-        options: [
-          { id: "pizza", label: "🍕 Pizza", next: "q2" },
-          { id: "sushi", label: "🍣 Sushi", next: "q2" }
-        ]
-      },
-      {
-        id: "q2",
-        text: "¿Playa o Montaña?",
-        options: [
-          { id: "playa", label: "🏖️ Playa", next: null },
-          { id: "montana", label: "⛰️ Montaña", next: null }
-        ]
-      }
-    ];
+    function addQuestionUI(data = null) {
+      const container = document.getElementById('questionsContainer');
+      const qId = data?.id || `q${Date.now()}`;
+      
+      const qDiv = document.createElement('div');
+      qDiv.className = 'q-card';
+      qDiv.id = `card-${qId}`;
+      qDiv.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <strong>Pregunta</strong>
+          <button class="btn-small btn-danger" onclick="removeElement('card-${qId}')">Eliminar</button>
+        </div>
+        <input class="q-text" placeholder="¿Cuál es tu pregunta?" value="${data?.text || ''}" />
+        <div class="options-list" id="opts-${qId}"></div>
+        <button class="btn-small btn-add" onclick="addOptionUI('${qId}')">+ Añadir Opción</button>
+      `;
+      container.appendChild(qDiv);
 
-    document.getElementById('questions').value = JSON.stringify(sampleQuestions, null, 2);
+      if (data?.options) {
+        data.options.forEach(opt => addOptionUI(qId, opt));
+      } else {
+        addOptionUI(qId); // Start with one empty option
+      }
+    }
+
+    function addOptionUI(qId, data = null) {
+      const container = document.getElementById(`opts-${qId}`);
+      const optId = `opt-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`;
+      
+      const optDiv = document.createElement('div');
+      optDiv.className = 'opt-row';
+      optDiv.id = optId;
+      optDiv.innerHTML = `
+        <input class="opt-label" placeholder="Opción" value="${data?.label || ''}" />
+        <button class="btn-small btn-danger" onclick="removeElement('${optId}')">×</button>
+      `;
+      container.appendChild(optDiv);
+    }
+
+    function removeElement(id) {
+      document.getElementById(id).remove();
+    }
+
+    function getQuestionsJson() {
+      const questions = [];
+      const qCards = document.querySelectorAll('.q-card');
+      
+      qCards.forEach((card, index) => {
+        const id = `q${index + 1}`;
+        const text = card.querySelector('.q-text').value;
+        const options = [];
+        const optRows = card.querySelectorAll('.opt-row');
+        
+        optRows.forEach((row, optIndex) => {
+          const label = row.querySelector('.opt-label').value;
+          options.push({
+            id: `opt${optIndex + 1}`,
+            label: label,
+            next: null // We'll link them in the next step
+          });
+        });
+        
+        questions.push({ id, text, options });
+      });
+
+      // Simple linear linking: Q1 -> Q2 -> Q3...
+      for (let i = 0; i < questions.length - 1; i++) {
+        const nextId = questions[i + 1].id;
+        questions[i].options.forEach(opt => opt.next = nextId);
+      }
+
+      return questions;
+    }
+
+    // Initial sample
+    addQuestionUI({
+      text: "¿Pizza o Sushi?",
+      options: [{ label: "🍕 Pizza" }, { label: "🍣 Sushi" }]
+    });
+    addQuestionUI({
+      text: "¿Playa o Montaña?",
+      options: [{ label: "🏖️ Playa" }, { label: "⛰️ Montaña" }]
+    });
 
     async function createGame() {
       try {
         const name = document.getElementById('name').value;
         const gameId = document.getElementById('gameId').value.trim().replace(/\s+/g, '-').toLowerCase();
-        const questionsText = document.getElementById('questions').value;
+        const questions = getQuestionsJson();
 
-        let questions;
-        try {
-          questions = JSON.parse(questionsText);
-        } catch (err) {
-          alert("❌ JSON inválido. Revisa las preguntas.");
+        if (questions.length === 0) {
+          alert("❌ Añade al menos una pregunta.");
           return;
         }
 

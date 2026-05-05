@@ -81,6 +81,73 @@
         }
       ],
       "createdAt": "2026-05-05T22:46:07.391Z"
+    },
+    "comia": {
+      "id": "comia",
+      "name": "Friday Game",
+      "status": "active",
+      "startMessage": "Welcome!",
+      "questions": [
+        {
+          "id": "q1",
+          "text": "¿Como te gusta el pan?",
+          "options": [
+            {
+              "id": "opt1",
+              "label": "Con pasta",
+              "next": "q2"
+            },
+            {
+              "id": "opt2",
+              "label": "Con jamon y queso",
+              "next": "q2"
+            },
+            {
+              "id": "opt3",
+              "label": "Sin na",
+              "next": "q2"
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "Si fueras a tomar jugo de que seria",
+          "options": [
+            {
+              "id": "opt1",
+              "label": "de papaya",
+              "next": "q3"
+            },
+            {
+              "id": "opt2",
+              "label": "de pepino",
+              "next": "q3"
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "Q comen las jutias",
+          "options": [
+            {
+              "id": "opt1",
+              "label": "algodon de azucar",
+              "next": null
+            },
+            {
+              "id": "opt2",
+              "label": "mierda",
+              "next": null
+            },
+            {
+              "id": "opt3",
+              "label": "berenjena",
+              "next": null
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-05-05T23:18:24.229Z"
     }
   },
   "sessions": {
@@ -170,6 +237,34 @@
       ],
       "startedAt": "2026-05-05T23:08:05.602Z",
       "finishedAt": "2026-05-05T23:08:26.961Z"
+    },
+    "CI0-cKZ2AK": {
+      "id": "CI0-cKZ2AK",
+      "phone": "whatsapp:+17862222259",
+      "gameId": "comia",
+      "currentQuestion": "q3",
+      "answers": [
+        {
+          "questionId": "q1",
+          "answerId": "opt3",
+          "label": "Sin na",
+          "answeredAt": "2026-05-05T23:18:48.698Z"
+        },
+        {
+          "questionId": "q2",
+          "answerId": "opt1",
+          "label": "de papaya",
+          "answeredAt": "2026-05-05T23:18:55.432Z"
+        },
+        {
+          "questionId": "q3",
+          "answerId": "opt2",
+          "label": "mierda",
+          "answeredAt": "2026-05-05T23:19:01.383Z"
+        }
+      ],
+      "startedAt": "2026-05-05T23:18:40.611Z",
+      "finishedAt": "2026-05-05T23:19:01.383Z"
     }
   },
   "activeSessions": {}
