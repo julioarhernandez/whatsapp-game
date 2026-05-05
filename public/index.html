@@ -103,6 +103,14 @@
     <pre id="output">Aquí verás el resultado...</pre>
   </div>
 
+  <div class="card">
+    <h2>Resultados de Usuarios</h2>
+    <button onclick="loadSessions()" style="background: #2563eb;">Actualizar Respuestas</button>
+    <div id="sessionsUI" style="margin-top: 15px;">
+      <p class="muted">Haz clic en actualizar para ver quién ha jugado.</p>
+    </div>
+  </div>
+
   <script>
     const sampleQuestions = [
       {
@@ -174,6 +182,34 @@
       const code = document.getElementById('startCode').textContent;
       navigator.clipboard.writeText(code);
       alert("✅ Código copiado");
+    }
+
+    async function loadSessions() {
+      try {
+        const response = await fetch('/api/sessions');
+        const sessions = await response.json();
+        const container = document.getElementById('sessionsUI');
+
+        if (sessions.length === 0) {
+          container.innerHTML = '<p class="muted">No hay respuestas todavía.</p>';
+          return;
+        }
+
+        let html = '';
+        sessions.forEach(s => {
+          const answers = s.answers.map(a => `${a.label}`).join(' → ');
+          html += `
+            <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+              <strong>📱 ${s.phone}</strong> <span class="muted">en ${s.gameId}</span><br>
+              <small>${answers || 'Iniciado (sin respuestas aún)'}</small>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      } catch (error) {
+        console.error(error);
+        alert("❌ Error cargando respuestas");
+      }
     }
   </script>
 </body>

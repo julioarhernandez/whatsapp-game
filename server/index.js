@@ -37,6 +37,11 @@ app.get('/api/games', (req, res) => {
   res.json(Object.values(db.games));
 });
 
+app.get('/api/sessions', (req, res) => {
+  const db = readDb();
+  res.json(Object.values(db.sessions));
+});
+
 app.post('/api/games', (req, res) => {
   const db = readDb();
   const id = req.body.id || nanoid(8);
