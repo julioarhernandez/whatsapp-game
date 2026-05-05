@@ -73,6 +73,15 @@ app.put('/api/games/:id', (req, res) => {
   res.json(db.games[req.params.id]);
 });
 
+app.delete('/api/games/:id', (req, res) => {
+  const db = readDb();
+  if (!db.games[req.params.id]) return res.status(404).json({ error: 'Game not found' });
+
+  delete db.games[req.params.id];
+  writeDb(db);
+  res.json({ message: 'Game deleted' });
+});
+
 app.post('/api/games/:id/activate', (req, res) => {
   const db = readDb();
   const game = db.games[req.params.id];

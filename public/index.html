@@ -104,6 +104,14 @@
   </div>
 
   <div class="card">
+    <h2>Mis Juegos</h2>
+    <button onclick="loadGames()" style="background: #6366f1;">Actualizar Lista</button>
+    <div id="gamesUI" style="margin-top: 15px;">
+      <p class="muted">Haz clic en actualizar para ver tus juegos.</p>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>Resultados de Usuarios</h2>
     <button onclick="loadSessions()" style="background: #2563eb;">Actualizar Respuestas</button>
     <div id="sessionsUI" style="margin-top: 15px;">
@@ -211,6 +219,56 @@
         alert("❌ Error cargando respuestas");
       }
     }
+
+    async function loadGames() {
+      try {
+        const response = await fetch('/api/games');
+        const games = await response.json();
+        const container = document.getElementById('gamesUI');
+
+        if (games.length === 0) {
+          container.innerHTML = '<p class="muted">No hay juegos creados.</p>';
+          return;
+        }
+
+        let html = '';
+        games.forEach(g => {
+          html += `
+            <div style="border-bottom: 1px solid #eee; padding: 12px 0; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong>${g.name}</strong> <br>
+                <code class="muted">start_${g.id}</code>
+              </div>
+              <button onclick="deleteGame('${g.id}')" style="background: #ef4444; padding: 5px 10px; font-size: 12px;">Eliminar</button>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      } catch (error) {
+        console.error(error);
+        alert("❌ Error cargando juegos");
+      }
+    }
+
+    async function deleteGame(id) {
+      if (!confirm("¿Estás seguro de que quieres eliminar este juego?")) return;
+
+      try {
+        const response = await fetch(`/api/games/${id}`, { method: 'DELETE' });
+        if (response.ok) {
+          loadGames();
+        } else {
+          alert("❌ Error eliminando el juego");
+        }
+      } catch (error) {
+        console.error(error);
+        alert("❌ Error eliminando el juego");
+      }
+    }
+
+    // Load initial data
+    loadGames();
+    loadSessions();
   </script>
 </body>
 
