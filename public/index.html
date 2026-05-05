@@ -79,6 +79,9 @@
     <label>Nombre</label>
     <input id="name" value="Friday Game" />
 
+    <label>ID / Slug del Juego (para el link de inicio)</label>
+    <input id="gameId" value="eljuegazo" />
+
     <label>Preguntas (JSON)</label>
     <textarea id="questions" rows="14"></textarea>
 
@@ -125,6 +128,7 @@
     async function createGame() {
       try {
         const name = document.getElementById('name').value;
+        const gameId = document.getElementById('gameId').value.trim().replace(/\s+/g, '-').toLowerCase();
         const questionsText = document.getElementById('questions').value;
 
         let questions;
@@ -138,8 +142,14 @@
         const response = await fetch('/api/games', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, questions })
+          body: JSON.stringify({ name, id: gameId, questions })
         });
+
+        if (!response.ok) {
+          const err = await response.json();
+          alert(`❌ Error: ${err.error}`);
+          return;
+        }
 
         const game = await response.json();
 

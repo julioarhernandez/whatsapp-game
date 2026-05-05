@@ -39,11 +39,16 @@ app.get('/api/games', (req, res) => {
 
 app.post('/api/games', (req, res) => {
   const db = readDb();
-  const id = nanoid(8);
+  const id = req.body.id || nanoid(8);
+  
+  if (db.games[id]) {
+    return res.status(400).json({ error: 'El ID del juego ya existe. Elige otro.' });
+  }
+
   const game = {
     id,
     name: req.body.name || 'Untitled Game',
-    status: 'draft',
+    status: 'active',
     startMessage: req.body.startMessage || 'Welcome!',
     questions: req.body.questions || [],
     createdAt: new Date().toISOString()

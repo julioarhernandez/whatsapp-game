@@ -286,15 +286,152 @@
         }
       ],
       "createdAt": "2026-05-05T22:32:41.075Z"
+    },
+    "YQAJgc_d": {
+      "id": "YQAJgc_d",
+      "name": "Friday Game",
+      "status": "active",
+      "startMessage": "Welcome!",
+      "questions": [
+        {
+          "id": "q1",
+          "text": "¿Pizza o Sushi?",
+          "options": [
+            {
+              "id": "pizza",
+              "label": "🍕 Pizza",
+              "next": "q2"
+            },
+            {
+              "id": "sushi",
+              "label": "🍣 Sushi",
+              "next": "q2"
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "¿Playa o Montaña?",
+          "options": [
+            {
+              "id": "playa",
+              "label": "🏖️ Playa",
+              "next": null
+            },
+            {
+              "id": "montana",
+              "label": "⛰️ Montaña",
+              "next": null
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-05-05T22:36:52.100Z"
+    },
+    "game": {
+      "id": "game",
+      "name": "Friday Game",
+      "status": "active",
+      "startMessage": "Welcome!",
+      "questions": [
+        {
+          "id": "q1",
+          "text": "¿Pizza o Sushi?",
+          "options": [
+            {
+              "id": "pizza",
+              "label": "🍕 Pizza",
+              "next": "q2"
+            },
+            {
+              "id": "sushi",
+              "label": "🍣 Sushi",
+              "next": "q2"
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "¿Playa o Montaña?",
+          "options": [
+            {
+              "id": "playa",
+              "label": "🏖️ Playa",
+              "next": null
+            },
+            {
+              "id": "montana",
+              "label": "⛰️ Montaña",
+              "next": null
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-05-05T22:38:18.377Z"
+    },
+    "games": {
+      "id": "games",
+      "name": "Friday Game",
+      "status": "active",
+      "startMessage": "Welcome!",
+      "questions": [
+        {
+          "id": "q1",
+          "text": "¿Pizza o Sushi?",
+          "options": [
+            {
+              "id": "pizza",
+              "label": "🍕 Pizza",
+              "next": "q2"
+            },
+            {
+              "id": "sushi",
+              "label": "🍣 Sushi",
+              "next": "q2"
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "¿Playa o Montaña?",
+          "options": [
+            {
+              "id": "playa",
+              "label": "🏖️ Playa",
+              "next": null
+            },
+            {
+              "id": "montana",
+              "label": "⛰️ Montaña",
+              "next": null
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-05-05T22:38:38.346Z"
     }
   },
   "sessions": {
     "whatsapp:+17862222259": {
       "phone": "whatsapp:+17862222259",
-      "gameId": "iiTpVq6k",
-      "currentQuestion": "q1",
-      "answers": [],
-      "startedAt": "2026-05-05T22:32:13.902Z"
+      "gameId": "games",
+      "currentQuestion": "q2",
+      "answers": [
+        {
+          "questionId": "q1",
+          "answerId": "pizza",
+          "label": "🍕 Pizza",
+          "answeredAt": "2026-05-05T22:39:06.370Z"
+        },
+        {
+          "questionId": "q2",
+          "answerId": "montana",
+          "label": "⛰️ Montaña",
+          "answeredAt": "2026-05-05T22:39:27.526Z"
+        }
+      ],
+      "startedAt": "2026-05-05T22:38:58.596Z",
+      "finishedAt": "2026-05-05T22:39:27.526Z"
     }
   }
 }
