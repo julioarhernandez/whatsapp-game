@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WhatsApp Game Builder MVP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 920px;
+      margin: 30px auto;
+      padding: 0 16px;
+      background: #f6f8fb;
+      color: #18202a;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .07);
+      margin-bottom: 18px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0 12px;
+      border: 1px solid #d7dde8;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      background: #0abf53;
+      color: white;
+    }
+
+    pre {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 14px;
+      border-radius: 12px;
+      overflow: auto;
+    }
+
+    .muted {
+      color: #667085;
+    }
+
+    .result-box {
+      background: #eef9f1;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .link {
+      color: #0abf53;
+      font-weight: bold;
+      word-break: break-all;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🎮 WhatsApp Game Builder MVP</h1>
+  <p class="muted">Configuro en web → ejecuto en WhatsApp</p>
+
+  <div class="card">
+    <h2>Crear juego rápido</h2>
+    <label>Nombre</label>
+    <input id="name" value="Friday Game" />
+
+    <label>Preguntas (JSON)</label>
+    <textarea id="questions" rows="14"></textarea>
+
+    <button onclick="createGame()">Crear y activar juego</button>
+  </div>
+
+  <div class="card">
+    <h2>Resultado</h2>
+
+    <div id="resultUI" class="result-box" style="display:none;">
+      <p><strong>🎯 Start Code:</strong></p>
+      <p id="startCode"></p>
+      <button onclick="copyCode()">Copiar código</button>
+
+      <p style="margin-top:15px;"><strong>🔗 WhatsApp Link:</strong></p>
+      <a id="waLink" class="link" target="_blank"></a>
+    </div>
+
+    <pre id="output">Aquí verás el resultado...</pre>
+  </div>
+
+  <script>
+    const sampleQuestions = [
+      {
+        id: "q1",
+        text: "¿Pizza o Sushi?",
+        options: [
+          { id: "pizza", label: "🍕 Pizza", next: "q2" },
+          { id: "sushi", label: "🍣 Sushi", next: "q2" }
+        ]
+      },
+      {
+        id: "q2",
+        text: "¿Playa o Montaña?",
+        options: [
+          { id: "playa", label: "🏖️ Playa", next: null },
+          { id: "montana", label: "⛰️ Montaña", next: null }
+        ]
+      }
+    ];
+
+    document.getElementById('questions').value = JSON.stringify(sampleQuestions, null, 2);
+
+    async function createGame() {
+      try {
+        const name = document.getElementById('name').value;
+        const questionsText = document.getElementById('questions').value;
+
+        let questions;
+        try {
+          questions = JSON.parse(questionsText);
+        } catch (err) {
+          alert("❌ JSON inválido. Revisa las preguntas.");
+          return;
+        }
+
+        const response = await fetch('/api/games', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, questions })
+        });
+
+        const game = await response.json();
+
+        const deployResponse = await fetch(`/api/games/${game.id}/activate?phone=14155238886`, { method: 'POST' });
+        const deploy = await deployResponse.json();
+
+        // UI improvements
+        document.getElementById('startCode').textContent = deploy.startCode;
+        document.getElementById('waLink').href = deploy.link;
+        document.getElementById('waLink').textContent = deploy.link;
+        document.getElementById('resultUI').style.display = 'block';
+
+        document.getElementById('output').textContent = JSON.stringify({ game, deploy }, null, 2);
+
+      } catch (error) {
+        console.error(error);
+        alert("❌ Error creando el juego");
+      }
+    }
+
+    function copyCode() {
+      const code = document.getElementById('startCode').textContent;
+      navigator.clipboard.writeText(code);
+      alert("✅ Código copiado");
+    }
+  </script>
+</body>
+
+</html>

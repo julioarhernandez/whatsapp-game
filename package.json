@@ -1,0 +1,22 @@
+{
+  "name": "whatsapp-game-builder-mvp",
+  "version": "1.0.0",
+  "description": "MVP: web-configured games that run through WhatsApp using Twilio",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "nodemon server/index.js",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nanoid": "^5.0.9",
+    "ngrok": "^5.0.0-beta.2",
+    "twilio": "^5.4.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
