@@ -192,6 +192,8 @@
       alert("✅ Código copiado");
     }
 
+    let allGamesMap = {};
+
     async function loadSessions() {
       try {
         const response = await fetch('/api/sessions');
@@ -203,16 +205,40 @@
           return;
         }
 
+        // Group by gameId
+        const grouped = sessions.reduce((acc, s) => {
+          if (!acc[s.gameId]) acc[s.gameId] = [];
+          acc[s.gameId].push(s);
+          return acc;
+        }, {});
+
         let html = '';
-        sessions.forEach(s => {
-          const answers = s.answers.map(a => `${a.label}`).join(' → ');
+        for (const gameId in grouped) {
+          const gameName = allGamesMap[gameId] || gameId;
           html += `
-            <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
-              <strong>📱 ${s.phone}</strong> <span class="muted">en ${s.gameId}</span><br>
-              <small>${answers || 'Iniciado (sin respuestas aún)'}</small>
-            </div>
+            <div style="margin-bottom: 20px;">
+              <h3 style="margin-bottom: 8px; color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 4px;">
+                🎮 ${gameName}
+              </h3>
           `;
-        });
+          
+          grouped[gameId].forEach(s => {
+            const date = new Date(s.startedAt).toLocaleString();
+            const answers = s.answers.map(a => `${a.label}`).join(' → ');
+            html += `
+              <div style="border-bottom: 1px solid #f1f5f9; padding: 12px 0;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                  <strong>📱 ${s.phone}</strong>
+                  <span style="font-size: 11px; color: #94a3b8;">${date}</span>
+                </div>
+                <small style="color: #64748b;">${answers || 'Iniciado (sin respuestas aún)'}</small>
+              </div>
+            `;
+          });
+          
+          html += `</div>`;
+        }
+        
         container.innerHTML = html;
       } catch (error) {
         console.error(error);
@@ -226,6 +252,10 @@
         const games = await response.json();
         const container = document.getElementById('gamesUI');
 
+        // Update global map for names
+        allGamesMap = {};
+        games.forEach(g => allGamesMap[g.id] = g.name);
+
         if (games.length === 0) {
           container.innerHTML = '<p class="muted">No hay juegos creados.</p>';
           return;
@@ -233,11 +263,13 @@
 
         let html = '';
         games.forEach(g => {
+          const date = new Date(g.createdAt).toLocaleString();
           html += `
             <div style="border-bottom: 1px solid #eee; padding: 12px 0; display: flex; justify-content: space-between; align-items: center;">
               <div>
                 <strong>${g.name}</strong> <br>
-                <code class="muted">start_${g.id}</code>
+                <code class="muted" style="font-size: 11px;">start_${g.id}</code><br>
+                <span style="font-size: 10px; color: #94a3b8;">Creado: ${date}</span>
               </div>
               <button onclick="deleteGame('${g.id}')" style="background: #ef4444; padding: 5px 10px; font-size: 12px;">Eliminar</button>
             </div>
@@ -266,9 +298,12 @@
       }
     }
 
-    // Load initial data
-    loadGames();
-    loadSessions();
+    async function init() {
+      await loadGames();
+      await loadSessions();
+    }
+
+    init();
   </script>
 </body>
 

@@ -40,6 +40,47 @@
         }
       ],
       "createdAt": "2026-05-05T22:44:04.947Z"
+    },
+    "game": {
+      "id": "game",
+      "name": "Friday Game",
+      "status": "active",
+      "startMessage": "Welcome!",
+      "questions": [
+        {
+          "id": "q1",
+          "text": "¿Pizza o Sushi?",
+          "options": [
+            {
+              "id": "pizza",
+              "label": "🍕 Pizza",
+              "next": "q2"
+            },
+            {
+              "id": "sushi",
+              "label": "🍣 Sushi",
+              "next": "q2"
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "¿Playa o Montaña?",
+          "options": [
+            {
+              "id": "playa",
+              "label": "🏖️ Playa",
+              "next": null
+            },
+            {
+              "id": "montana",
+              "label": "⛰️ Montaña",
+              "next": null
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-05-05T22:46:07.391Z"
     }
   },
   "sessions": {
@@ -50,19 +91,64 @@
       "answers": [
         {
           "questionId": "q1",
+          "answerId": "sushi",
+          "label": "🍣 Sushi",
+          "answeredAt": "2026-05-05T22:48:27.275Z"
+        },
+        {
+          "questionId": "q2",
+          "answerId": "playa",
+          "label": "🏖️ Playa",
+          "answeredAt": "2026-05-05T22:48:30.611Z"
+        }
+      ],
+      "startedAt": "2026-05-05T22:48:22.551Z",
+      "finishedAt": "2026-05-05T22:48:30.612Z"
+    },
+    "V8d54fwYiq": {
+      "id": "V8d54fwYiq",
+      "phone": "whatsapp:+17862222259",
+      "gameId": "eljuegazo",
+      "currentQuestion": "q2",
+      "answers": [
+        {
+          "questionId": "q1",
+          "answerId": "sushi",
+          "label": "🍣 Sushi",
+          "answeredAt": "2026-05-05T22:50:03.409Z"
+        },
+        {
+          "questionId": "q2",
+          "answerId": "playa",
+          "label": "🏖️ Playa",
+          "answeredAt": "2026-05-05T22:50:05.823Z"
+        }
+      ],
+      "startedAt": "2026-05-05T22:49:57.790Z",
+      "finishedAt": "2026-05-05T22:50:05.824Z"
+    },
+    "3isBRSE1Vz": {
+      "id": "3isBRSE1Vz",
+      "phone": "whatsapp:+17862222259",
+      "gameId": "game",
+      "currentQuestion": "q2",
+      "answers": [
+        {
+          "questionId": "q1",
           "answerId": "pizza",
           "label": "🍕 Pizza",
-          "answeredAt": "2026-05-05T22:44:52.744Z"
+          "answeredAt": "2026-05-05T22:50:27.501Z"
         },
         {
           "questionId": "q2",
           "answerId": "montana",
           "label": "⛰️ Montaña",
-          "answeredAt": "2026-05-05T22:44:57.462Z"
+          "answeredAt": "2026-05-05T22:50:28.914Z"
         }
       ],
-      "startedAt": "2026-05-05T22:44:47.439Z",
-      "finishedAt": "2026-05-05T22:44:57.463Z"
+      "startedAt": "2026-05-05T22:50:21.777Z",
+      "finishedAt": "2026-05-05T22:50:28.914Z"
     }
-  }
+  },
+  "activeSessions": {}
 }

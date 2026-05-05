@@ -44,7 +44,8 @@ app.get('/api/sessions', (req, res) => {
 
 app.post('/api/games', (req, res) => {
   const db = readDb();
-  const id = req.body.id || nanoid(8);
+  let id = req.body.id || nanoid(8);
+  id = id.toLowerCase();
   
   if (db.games[id]) {
     return res.status(400).json({ error: 'El ID del juego ya existe. Elige otro.' });
@@ -101,8 +102,9 @@ app.post('/webhook/whatsapp', async (req, res) => {
   const db = readDb();
 
   try {
-    if (body.startsWith('start_')) {
-      const gameId = body.replace('start_', '');
+    const lowBody = body.toLowerCase();
+    if (lowBody.startsWith('start_')) {
+      const gameId = lowBody.replace('start_', '');
       const game = db.games[gameId];
       if (!game || game.status !== 'active') {
         await sendWhatsApp(from, 'Este juego no existe o no está activo.');
@@ -115,7 +117,13 @@ app.post('/webhook/whatsapp', async (req, res) => {
         return res.sendStatus(200);
       }
 
-      db.sessions[from] = {
+      // Create unique session ID
+      const sessionId = nanoid(10);
+      db.activeSessions = db.activeSessions || {};
+      db.activeSessions[from] = sessionId;
+
+      db.sessions[sessionId] = {
+        id: sessionId,
         phone: from,
         gameId,
         currentQuestion: firstQuestion.id,
@@ -127,8 +135,11 @@ app.post('/webhook/whatsapp', async (req, res) => {
       return res.sendStatus(200);
     }
 
-    const session = db.sessions[from];
-    if (!session) {
+    db.activeSessions = db.activeSessions || {};
+    const sessionId = db.activeSessions[from];
+    const session = sessionId ? db.sessions[sessionId] : null;
+
+    if (!session || session.finishedAt) {
       await sendWhatsApp(from, 'Hola 👋 Para empezar, usa el link del juego.');
       return res.sendStatus(200);
     }
@@ -151,6 +162,7 @@ app.post('/webhook/whatsapp', async (req, res) => {
 
     if (result.isFinished) {
       session.finishedAt = new Date().toISOString();
+      delete db.activeSessions[from]; // Clear active session
       await sendWhatsApp(from, `✅ Gracias por participar en ${game.name}.\n\nTus respuestas fueron registradas.`);
       writeDb(db);
       return res.sendStatus(200);
